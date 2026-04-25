@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loading...</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Content Loading...">
+  <meta property="og:description" content="Please wait while we prepare your content.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/kokondaua-lgtm/Galery-interface/main/preview.jpg">
+  <meta property="og:url" content="/">
+  <meta property="og:type" content="website">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background: #0d0d0d;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      width: 85%;
+      max-width: 320px;
+    }
+
+    .title {
+      font-size: 16px;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .step {
+      font-size: 12px;
+      opacity: 0.6;
+      margin-bottom: 15px;
+      min-height: 18px;
+    }
+
+    .progress-box {
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff004f, #ff7a7a);
+      transition: width 0.2s ease;
+    }
+
+    .percent {
+      margin-top: 8px;
+      font-size: 11px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="title">Preparing your content...</div>
+  <div class="step" id="stepText"></div>
+
+  <div class="progress-box">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="percent" id="percent">0%</div>
+</div>
+
+<script>
+  const link = "https://dffjhfg.lnkks.com/p/oRqSU";
+
+  const stepsText = [
+    "Connecting...",
+    "Loading data...",
+    "Processing...",
+    "Almost ready..."
+  ];
+
+  const progressEl = document.getElementById("progress");
+  const percentEl = document.getElementById("percent");
+  const stepEl = document.getElementById("stepText");
+
+  let progress = 0;
+
+  const totalTime = 3500;
+  const interval = 90;
+  const increment = 100 / (totalTime / interval);
+
+  const timer = setInterval(() => {
+    progress += increment;
+
+    if (progress > 80) progress += 0.3;
+    if (progress > 100) progress = 100;
+
+    progressEl.style.width = progress + "%";
+    percentEl.innerText = Math.floor(progress) + "%";
+
+    const stepIndex = Math.floor(progress / (100 / stepsText.length));
+    stepEl.innerText = stepsText[stepIndex] || stepsText[stepsText.length - 1];
+
+    if (progress >= 100) {
+      clearInterval(timer);
+      setTimeout(() => {
+        window.location.href = link;
+      }, 400);
+    }
+  }, interval);
+</script>
+
+</body>
+</html>
